@@ -84,6 +84,7 @@ public class Aes
      */
     private static final Class<?>[] FACTORY_CLASSES
         = {
+            CryptoProCipherFactory.class,
             OpenSSLCipherFactory.class,
             SunJCECipherFactory.class,
             BouncyCastleCipherFactory.class,
@@ -924,6 +925,31 @@ public class Aes
             throws Exception
         {
             super(getProvider());
+        }
+    }
+
+
+    public static class CryptoProProvider extends Provider {
+        public CryptoProProvider() throws Exception {
+            super("CryptoProProvider", "1.0", "CryptoPro Provider");
+        }
+    }
+
+    public static class CryptoProCipherFactory extends CipherFactory {
+
+        static {
+            System.out.println("CryptoProCipherFactory loaded.");
+        }
+
+        public CryptoProCipherFactory() throws Exception {
+            super(new CryptoProProvider());
+        }
+
+        @Override
+        public Cipher createCipher(String transformation) throws Exception {
+            System.out.println("Create cipher: " + transformation);
+            return new NullCipher();
+//            return Cipher.getInstance(transformation, "SunJCE");
         }
     }
 }
